@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rulify"
+dynamic = ["version"]
+description = "A lightweight, chainable rule engine for Python"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Ertuğrul Kara", email = "ertugrulkra@gmail.com"}
+]
+maintainers = [
+    {name = "Ertuğrul Kara", email = "ertugrulkra@gmail.com"}
+]
+keywords = ["rule engine", "rules", "business logic", "workflow", "automation", "python"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Software Development :: Libraries",
+]
+requires-python = ">=3.8"
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/ertugrulkra/rulify"
+Documentation = "https://github.com/ertugrulkra/rulify#readme"
+Repository = "https://github.com/ertugrulkra/rulify"
+Issues = "https://github.com/ertugrulkra/rulify/issues"
+
+[tool.setuptools]
+packages = ["rulify"]
+
+[tool.setuptools_scm]
+write_to = "rulify/_version.py"
