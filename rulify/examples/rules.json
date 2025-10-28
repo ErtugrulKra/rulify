@@ -1,0 +1,126 @@
+{
+  "rules": [
+      {
+          "actions": [
+              {
+                  "expression": "hotel_total = (weekdays * base_rate_weekday) + (weekends * base_rate_weekend)",
+                  "type": "compute"
+              },
+              {
+                  "condition": "stay_days >= 7 and start_day == 'Monday'",
+                  "then": "hotel_total *= 0.9",
+                  "type": "if"
+              }
+          ],
+          "conditions": {
+              "all": [
+                  {
+                      ">=": 1,
+                      "var": "stay_days"
+                  }
+              ]
+          },
+          "description": "Hafta içi/sonu otel fiyat farkı ve haftalık indirim",
+          "id": "hotel_price",
+          "name": "Hotel Price Calculation",
+          "priority": 1
+      },
+      {
+          "actions": [
+              {
+                  "condition": "item <= 4",
+                  "then": "child_price = 0",
+                  "type": "if"
+              },
+              {
+                  "condition": "item >= 5 and item <= 12",
+                  "then": "child_price = base_rate_weekday * 0.5",
+                  "type": "if"
+              },
+              {
+                  "condition": "item > 12",
+                  "then": "child_price = base_rate_weekday",
+                  "type": "if"
+              }
+          ],
+          "description": "Çocuk yaşına göre konaklama indirimi",
+          "foreach": "children",
+          "id": "child_discounts",
+          "name": "Child Discounts",
+          "priority": 2
+      },
+      {
+          "actions": [
+              {
+                  "expression": "flight_total = (adults * flight_price_adult)",
+                  "type": "compute"
+              },
+              {
+                  "condition": "adults >= 5",
+                  "then": "flight_total *= 0.95",
+                  "type": "if"
+              }
+          ],
+          "conditions": {
+              "any": [
+                  {
+                      ">": 0,
+                      "var": "adults"
+                  }
+              ]
+          },
+          "description": "Toplu alımlarda uçak bileti indirimi",
+          "id": "flight_discount",
+          "name": "Flight Discount",
+          "priority": 3
+      },
+      {
+          "actions": [
+              {
+                  "expression": "transfer_total = transfer_price * 0.5",
+                  "type": "compute"
+              }
+          ],
+          "conditions": {
+              "all": [
+                  {
+                      "==": true,
+                      "var": "has_flight"
+                  }
+              ]
+          },
+          "description": "Uçak bileti alındıysa transfer indirimi",
+          "id": "transfer_discount",
+          "name": "Transfer Discount",
+          "priority": 4
+      },
+      {
+          "actions": [
+              {
+                  "expression": "total_package *= 0.93",
+                  "type": "compute"
+              }
+          ],
+          "conditions": {
+              "all": [
+                  {
+                      ">=": 7,
+                      "var": "stay_days"
+                  },
+                  {
+                      "==": true,
+                      "var": "has_flight"
+                  },
+                  {
+                      "==": true,
+                      "var": "has_transfer"
+                  }
+              ]
+          },
+          "description": "Uzun süreli ve tam paket alımlarında ek indirim",
+          "id": "package_bonus",
+          "name": "Package Bonus",
+          "priority": 5
+      }
+  ]
+}

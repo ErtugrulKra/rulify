@@ -13,7 +13,7 @@ def read_license():
 
 setup(
     name="rulify",
-    version="0.1.0",
+    version="0.1.1",
     author="Ertuğrul Kara",
     author_email="ertugrulkra@gmail.com",  # Add your email
     description="A lightweight, chainable rule engine for Python",

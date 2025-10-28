@@ -1,4 +1,11 @@
-from rulify import Rule, RuleEngine
+import os
+import sys
+
+# Allow running from repo root without installing the package
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+
+from rulify.rule import Rule
+from rulify.engine import RuleEngine
 
 def is_high_temp(ctx): return ctx.get("temp") > 30
 def cool_down(ctx): 
